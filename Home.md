@@ -16,3 +16,18 @@ As you might know, the Roslyn APIs can be consumed by installing some NuGet pack
   -PackageReference Include="System.Runtime.Loader" Version="4.3.0" /-
 -/ItemGroup-
 </pre>
+
+Note that adding a reference to the Microsoft.CodeAnalysis.C­Sharp package allows you to access the C# compiler’s APIs, and that the System.Runtime.Loader package is required for Reflection and will be used later in the article.
+
+**Code Analysis: Parsing Source Text and Generating Syntax Nodes**
+The first example is about code analysis, and demonstrates how to parse source code text and generate new syntax nodes. For instance, imagine you have the following simple business object and you want to generate a View Model class based on it:
+
+<pre>
+namespace Models
+{
+  public class Item
+  {
+    public string ItemName { get; set }
+  }
+}
+<pre>
